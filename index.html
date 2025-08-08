@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Calculation</title>
+    <link rel="stylesheet" href="sample.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Mathematics Operation Form</h1>
+        <form id="mathForm">
+            <nav>
+                <ul>
+                    <li class="active" data-op="sum">Sum</li>
+                    <li data-op="sub">Sub</li>
+                    <li data-op="mul">Mul</li>
+                    <li data-op="div">Div</li>
+                </ul>
+            </nav>
+
+            <div class="form-field">
+                <label for="num1">Enter First Number</label>
+                <input type="text" id="num1" placeholder="Ex: 10" required>
+            </div>
+            <div class="form-field">
+                <label for="num2">Enter Second Number</label>
+                <input type="text" id="num2" placeholder="Ex: 5" required>
+            </div>
+
+            <button type="submit">Calculate</button>
+
+            <div id="result">Result will appear here</div>
+        </form>
+    </div>
+
+    <script>
+        let currentOperation = "sum";
+
+        // Change operation on tab click
+        document.querySelectorAll("nav ul li").forEach(tab => {
+            tab.addEventListener("click", function() {
+                document.querySelectorAll("nav ul li").forEach(li => li.classList.remove("active"));
+                this.classList.add("active");
+                currentOperation = this.getAttribute("data-op");
+            });
+        });
+
+        // Perform calculation
+        document.getElementById("mathForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const num1 = parseInt(document.getElementById("num1").value);
+            const num2 = parseInt(document.getElementById("num2").value);
+            let result;
+
+            switch (currentOperation) {
+                case "sum":
+                    result = num1 + num2;
+                    break;
+                case "sub":
+                    result = num1 - num2;
+                    break;
+                case "mul":
+                    result = num1 * num2;
+                    break;
+                case "div":
+                    result = num2 !== 0 ? num1 / num2 : "I know that u have put 0 not mistakenly!";
+                    break;
+            }
+
+            document.getElementById("result").textContent = `Result: ${result}`;
+        });
+    </script>
+</body>
+</html>
